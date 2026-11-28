@@ -5,22 +5,16 @@
 \temdoc
 \sct*{電子學實驗(一)\\Analysis of a Common-Source Amplifier 結報}
 \ssc*{B14901078 林孜謙、B14901153 沈威宇}
-\ssc{實驗目的}
-\bit
-\item Analyze the DC bias point of a common-source amplifier.
-\item Measure the small-signal voltage gain with and without the capacitor \(C_S\).
-\item Investigate the frequency response the amplifier.
-\eit
-\ssc{預備實驗的電路圖}
-\cticg[width=0.8\textwidth]{a.jpg}
-\ssc{預備量測的數據}
-\sssc{DC analysis}
-Measure $V_G,V_D,V_S,I_G,I_D,$ and $I_S$. This determines the bias point at which the circuit is operating.
-\sssc{Small-signal analysis}
-With and without $C_S$, at frequency of 1 kHz to 20 kHz,
-\bit
-\item measure $v_o$ and $v_{sig}$ with oscilloscope,
-\item compute the voltage gain $\abs{\frac{v_o}{v_{sig}}}$, and
-\item record the input and output waveforms in Y-t mode.
-\eit
+\ssc{Circuit}
+$V_{DD}=+15$ V, $R_{G1}=R_{G2}=1$ M\textOmega, $R_D=R_S=R_L=10$ k\textOmega, $R_{\tx{sig}}=100$ \textOmega, $C_{C2}=C_s=0.1$ \textmu F (104), and $C_{C1}=0.01$ \textmu F (103), $v_{sig}=0.2\sin(2\pi ft)$, $I_G,I_D$ oriented inward FET, $I_S$ oriented outward FET.
+\sssc{With source capacitance}
+\cticg[width=0.8\textwidth]{kicad/bs170_cs.png}
+\sssc{Without source capacitance}
+\cticg[width=0.8\textwidth]{kicad/bs170_nocs.png}
+\ssc{DC analysis}
+\sssc{DC equivalent circuit}
+\cticg[width=0.8\textwidth]{kicad/bs170_dc.png}
+
+
+
 \end{document}
