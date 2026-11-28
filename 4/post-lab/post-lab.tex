@@ -14,6 +14,25 @@ $V_{DD}=+15$ V, $R_{G1}=R_{G2}=1$ M\textOmega, $R_D=R_S=R_L=10$ k\textOmega, $R_
 \ssc{DC analysis}
 \sssc{DC equivalent circuit}
 \cticg[width=0.4\textwidth]{kicad/bs170_dc.png}
+\sssc{Experimental result and data analysis}
+Measured bias point:
+\begin{longtable}[c]{|c|c|c|c|c|c|}
+\hline
+V_G (V) & V_D (V) & V_S (V) & I_G (mA) & I_D (mA) & I_S (mA) \\\hline
+7.101 & 9.605 & 5.316 & 0 & 0.539 & 0.539 \\\hline
+\end{longtable}
+Theoretically, with units V and A,
+\[V_G=V_{DD}\frac{R_{G2}}{R_{G1}+R_{G2}}=7.5\]
+\[I_G=0\]
+\[I_D=I_S=\frac{1}{2}k_n\qty(V_G-V_S-V_t)^2=\frac{1}{2}k_n\qty(7.5-V_S-V_t)^2\]
+\[V_D=V_{DD}-I_DR_D=15-I_D*10^4\]
+\[V_S=I_SR_S=I_D*10^4\]
+\bit
+\itm Measured $V_G$ has relative error of 5.32\%.
+\itm Measured $V_D$ and $V_{DD}-I_DR_D$ have 0.05\% inconsistency.
+\itm Measured $V_S$ and $I_SR_S$ have 1.37\% inconsistency.
+\eit
+
 \ssc{Small-signal analysis}
 Since input resistance
 \[R_{in}=R_{G1}\parallel R_{G2}=0.5\tx{ M \textOmega}\gg R_{sig}=100\tx{ \textOmega}\]
