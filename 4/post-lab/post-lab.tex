@@ -14,10 +14,13 @@ $V_{DD}=+15$ V, $R_{G1}=R_{G2}=1$ M\textOmega, $R_D=R_S=R_L=10$ k\textOmega, $R_
 \ssc{DC analysis}
 \sssc{DC equivalent circuit}
 \cticg[width=0.4\textwidth]{kicad/bs170_dc.png}
-\ssc{Small-signal analysis with source capacitance}
-\sssc{Small-signal equivalent circuit}
+\ssc{Small-signal analysis}
+Since input resistance
+\[R_{in}=R_{G1}\parallel R_{G2}=0.5\tx{ M \textOmega}\gg R_{sig}=100\tx{ \textOmega}\]
+We will take the approximation
+\[R_{in}=\infty\]
+\sssc{Small-signal equivalent circuit with source capacitance}
 \cticg[width=0.6\textwidth]{kicad/bs170_cs_ac.png}
-\ssc{Small-signal analysis without source capacitance}
-\sssc{Small-signal equivalent circuit}
+\sssc{Small-signal equivalent circuit without source capacitance}
 \cticg[width=0.6\textwidth]{kicad/bs170_nocs_ac.png}
 \end{document}
