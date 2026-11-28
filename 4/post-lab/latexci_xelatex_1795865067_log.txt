@@ -1,4 +1,0 @@
-/home/willie/shared/electronics_experiment/4/post-lab/post-lab.tex: latexmk xelatex failed
-latexci log
-/home/willie/shared/electronics_experiment/4/post-lab
-2026-11-28T11:24:30+00:00
