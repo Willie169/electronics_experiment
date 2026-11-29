@@ -142,7 +142,7 @@ Gain-bandwidth product (Hz) & 4.15 M & 360 k \\\hline
 The small-signal measurements show that the source bypass capacitor, which acts as an AC ground, has a dominant effect on the amplifier frequency response. With $C_S$, the circuit behaves as a high-gain, band-limited amplifier with a larger $f_L$ and smaller bandwidth, which is suitable when the interested frequency is higher and of a narrower range. Without $C_S$, the gain is much lower and nearly flat over a wider frequency range, which is suitable when the interested frequency is lower or of a wider range, but with the trade-off of a lower gain and gain-bandwidth product. Both configurations have output signal with a phase shift of approximately $180^{\circ}$.
 \sct{Reflections}
 \ssc{B14901078 林孜謙}
-這次實驗中我們測量了由 NMOS 組成的 Common-Source 放大器，先量測在純 DC 下 MOS 三端的電壓與電流以確認工作點，接著在維持直流偏壓的基礎上輸入交流小訊號，比較有無並聯 C_S 電容時輸出增益的差異。我覺得印象很深刻的是，平常紙上分析會先做 DC analysis，再把 DC 電源接地、用小訊號模型去分析 AC 情況，但實際操作時絕對不能把直流電源拔掉或接地，因為小訊號模型只是針對非線性元件在工作點附近的等效分析，實作中必須保留直流偏壓，才能讓 MOSFET 維持在飽和區正常工作。實驗結果也可以清楚看到，在 R_S 兩端並聯旁路電容 C_S 後，成功消除了源極退化效應，讓放大器的交流增益顯著變大。能夠實際組出理論課上學到的電路並測量其數據、驗證書上的性質，我覺得非常有趣。
+這次實驗中我們測量了由 NMOS 組成的 Common-Source 放大器，先量測在純 DC 下 MOS 三端的電壓與電流以確認工作點，接著在維持直流偏壓的基礎上輸入交流小訊號，比較有無並聯 $C_S$ 電容時輸出增益的差異。我覺得印象很深刻的是，平常紙上分析會先做 DC analysis，再把 DC 電源接地、用小訊號模型去分析 AC 情況，但實際操作時絕對不能把直流電源拔掉或接地，因為小訊號模型只是針對非線性元件在工作點附近的等效分析，實作中必須保留直流偏壓，才能讓 MOSFET 維持在飽和區正常工作。實驗結果也可以清楚看到，在 $R_S$ 兩端並聯旁路電容 $C_S$ 後，成功消除了源極退化效應，讓放大器的交流增益顯著變大。能夠實際組出理論課上學到的電路並測量其數據、驗證書上的性質，我覺得非常有趣。
 \ssc{B14901153 沈威宇}
 Through this experiment, I gained a better understanding of the operation and characteristics of a common-source (CS) amplifier.
 
