@@ -1,5 +1,6 @@
 import re
 import math
+import csv
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -57,9 +58,6 @@ _SI_PARSE_RE = re.compile(
 
 
 def parse_si_string(text):
-    """
-    Parse a SI-prefixed string to a float.
-    """
     if isinstance(text, (int, float, np.number)):
         return float(text)
     if not isinstance(text, str):
@@ -110,39 +108,69 @@ def find_cutoff_frequencies(freq, gain_db):
 
 
 def analyze_configuration(freq, gain, label):
-    """Analyze gain, cutoff frequencies, bandwidth, and GBW."""
+    """
+    Analyze gain, cutoff frequencies, bandwidth, and GBW.
+    Returns a dict of metrics.
+    """
     gain_db = 20 * np.log10(np.abs(gain))
     peak_gain_db, f_L, f_H = find_cutoff_frequencies(freq, gain_db)
     peak_gain = 10 ** (peak_gain_db / 20)
-    cutoff_gain = peak_gain / np.sqrt(10)
-    print(f"\n{label}")
-    print("-" * 45)
-    print(f"Peak gain:   {to_si_string(peak_gain)}")
-    print(f"Cutoff gain: {to_si_string(cutoff_gain)}")
-    if f_L is not None:
-        print(f"f_L:         {to_si_string(f_L)} Hz")
-    else:
-        print("f_L:         Not found")
-    if f_H is not None:
-        print(f"f_H:         {to_si_string(f_H)} Hz")
-    else:
-        print("f_H:         Not found")
+    cutoff_gain_db = peak_gain_db - 3.0
+    cutoff_gain = 10 ** (cutoff_gain_db / 20)
     if f_L is not None and f_H is not None:
         bandwidth = f_H - f_L
         gbw = peak_gain * bandwidth
-        print(f"BW:          {to_si_string(bandwidth)} Hz")
-        print(f"GBW:         {to_si_string(gbw)} Hz")
     else:
         bandwidth = None
         gbw = None
-        print("BW:          Not available")
-        print("GBW:         Not available")
-    return peak_gain_db, peak_gain, cutoff_gain, f_L, f_H, bandwidth, gbw
+    return {
+        "Peak gain": peak_gain,
+        "Peak gain (dB)": peak_gain_db,
+        "Cutoff gain": cutoff_gain,
+        "Cutoff gain (dB)": cutoff_gain_db,
+        "f_L": f_L,
+        "f_H": f_H,
+        "Bandwidth": bandwidth,
+        "Gain-bandwidth product": gbw,
+    }
+
+
+_METRIC_ROWS = [
+    ("Peak gain", "", True),
+    ("Peak gain (dB)", "", False),
+    ("Cutoff gain", "", True),
+    ("Cutoff gain (dB)", "", False),
+    ("f_L", "(Hz)", True),
+    ("f_H", "(Hz)", True),
+    ("Bandwidth", "(Hz)", True),
+    ("Gain-bandwidth product", "(Hz)", True),
+]
+
+
+def write_metrics_csv(filename, results, sig_digits=3):
+    columns = list(results.keys())
+
+    def _fmt(value, use_si):
+        if value is None:
+            return "N/A"
+        if use_si:
+            return to_si_string(value)
+        return f"{value:g}"
+
+    with open(filename, "w", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow([""] + columns)
+        for display, unit, use_si in _METRIC_ROWS:
+            row = [f"{display} {unit}" if unit else display]
+            for col in columns:
+                value = results[col].get(display)
+                row.append(_fmt(value, use_si))
+            writer.writerow(row)
 
 
 def main(input_file, vsig, output_file, plot_file):
     df = pd.read_csv(input_file)
-    required_columns = ["f", "v_opp with Cs", "v_opp without Cs"]
+    required_columns = ["f", "|v_{opp}| with C_S", "|v_{opp}| without C_S"]
     for col in required_columns:
         if col not in df.columns:
             raise ValueError(f"Missing CSV column: {col}")
@@ -156,53 +184,55 @@ def main(input_file, vsig, output_file, plot_file):
     freq = df["f"].to_numpy()
     if np.any(freq <= 0):
         raise ValueError("All frequencies must be positive.")
-    gain_cs = df["v_opp with Cs"].to_numpy() / (2 * vsig)
-    gain_no_cs = df["v_opp without Cs"].to_numpy() / (2 * vsig)
+    gain_cs = df["|v_{opp}| with C_S"].to_numpy() / (2 * vsig)
+    gain_no_cs = df["|v_{opp}| without C_S"].to_numpy() / (2 * vsig)
     gain_cs_db = 20 * np.log10(np.abs(gain_cs))
     gain_no_cs_db = 20 * np.log10(np.abs(gain_no_cs))
     result = pd.DataFrame(
         {
-            "f": freq,
-            "v_o/v_sig with Cs": gain_cs,
-            "v_o/v_sig without Cs": gain_no_cs,
-            "v_o/v_sig with Cs (dB)": gain_cs_db,
-            "v_o/v_sig without Cs (dB)": gain_no_cs_db,
+            "Frequency (Hz)": freq,
+            "|v_o/v_{sig}| with C_S": gain_cs,
+            "|v_o/v_{sig}| without C_S": gain_no_cs,
+            "|v_o/v_{sig}| with C_S (dB)": gain_cs_db,
+            "|v_o/v_{sig}| without C_S (dB)": gain_no_cs_db,
         }
     )
     num_cols = result.select_dtypes(include="number").columns
     result[num_cols] = result[num_cols].map(lambda x: to_si_string(x))
     result.to_csv(output_file, index=False, float_format=to_si_string)
-    cs = analyze_configuration(freq, gain_cs, "With Cs")
-    no_cs = analyze_configuration(freq, gain_no_cs, "Without Cs")
+    cs = analyze_configuration(freq, gain_cs, "With C_S")
+    no_cs = analyze_configuration(freq, gain_no_cs, "Without C_S")
+    write_metrics_csv(
+        "metrics.csv",
+        {"With Cs": cs, "Without Cs": no_cs},
+    )
     fig, ax = plt.subplots(figsize=(10, 6))
     ax.semilogx(freq, gain_cs_db, "o-", label="With $C_s$")
     ax.semilogx(freq, gain_no_cs_db, "s-", label="Without $C_s$")
 
     def annotate_cutoffs(data, label, color):
-        peak_db, peak, cutoff, f_L, f_H, bw, gbw = data
-        cutoff_db = peak_db - 3
         ax.axhline(
-            peak_db,
+            data["Peak gain (dB)"],
             color=color,
             linestyle="--",
             alpha=0.5,
-            label=f"{label}: peak = {to_si_string(peak_db)} dB",
+            label=f"{label} peak = {to_si_string(data["Peak gain (dB)"])} dB",
         )
         ax.axhline(
-            cutoff_db,
+            data["Cutoff gain (dB)"],
             color=color,
             linestyle="--",
             alpha=0.5,
-            label=f"{label}: -3 dB = {to_si_string(cutoff_db)} dB",
+            label=f"{label} -3 dB = {to_si_string(data["Cutoff gain (dB)"])} dB",
         )
-        for name, f in [("$f_L$", f_L), ("$f_H$", f_H)]:
+        for name, f in [("$f_L$", data["f_L"]), ("$f_H$", data["f_H"])]:
             if f is not None:
                 ax.axvline(
                     f,
                     color=color,
                     linestyle=":",
                     alpha=0.7,
-                    label=f"{label}: {name} = {to_si_string(f)} Hz",
+                    label=f"{label} {name} = {to_si_string(f)} Hz",
                 )
 
     annotate_cutoffs(cs, "With $C_s$", color="C0")
@@ -211,7 +241,7 @@ def main(input_file, vsig, output_file, plot_file):
     ax.set_ylabel("Voltage Gain (dB)")
     ax.set_title("Bode Magnitude Plot")
     ax.grid(True, which="both", linestyle="--", alpha=0.5)
-    ax.legend(fontsize=8, loc="best")
+    ax.legend(fontsize=10, loc=2)
     fig.tight_layout()
     fig.savefig(plot_file, dpi=300)
 

@@ -1,4 +1,4 @@
-f,v_o/v_sig with Cs,v_o/v_sig without Cs,v_o/v_sig with Cs (dB),v_o/v_sig without Cs (dB)
+Frequency (Hz),|v_o/v_{sig}| with C_S,|v_o/v_{sig}| without C_S,|v_o/v_{sig}| with C_S (dB),|v_o/v_{sig}| without C_S (dB)
 50,400 m,200 m,-7.96,-14
 100,400 m,400 m,-7.96,-7.96
 200,600 m,400 m,-4.44,-7.96

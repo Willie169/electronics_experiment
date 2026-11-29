@@ -1,0 +1,9 @@
+,With Cs,Without Cs
+Peak gain,16.4,600 m
+Peak gain (dB),24.2969,-4.43697
+Cutoff gain,11.6,425 m
+Cutoff gain (dB),21.2969,-7.43697
+f_L (Hz),6.84 k,212
+f_H (Hz),260 k,600 k
+Bandwidth (Hz),253 k,600 k
+Gain-bandwidth product (Hz),4.15 M,360 k
