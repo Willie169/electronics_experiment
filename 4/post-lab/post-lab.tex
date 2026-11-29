@@ -24,7 +24,17 @@ $V_G$ (V) & $V_D$ (V) & $V_S$ (V) & $I_G$ (mA) & $I_D$ (mA) & $I_S$ (mA) \\\hlin
 \end{longtable}
 \ssc{Data analysis}
 \bit
-\itm Measured $V_G$ has relative error of 5.32\%.
+\itm Measured $V_G$ has -5.32\% relative error. This is likely due to the internal resistance of the multimeter. When measuring $V_G$, the voltmeter is effectively in parallel connection with $R_{G2}$. Therefore, the measured value becomes
+\[V'_G=V_{DD}\frac{R'_{G2}}{R_{G1}+R'_{G2}}\]
+where
+\[R'_{G2}=R_{G2}\parallel R_m\]
+where $R_m$ is the voltmeter resistance.
+
+Taking $R_m=10$ M\textOmega for example,
+\[R'_{G2}=\frac{10^6\cdot 10^7}{10^6+10^7}=\frac{10}{11}\cdot 10^6\]
+\[V'_G=15\cdot\frac{\frac{10}{11}}{1+\frac{10}{11}}=\frac{50}{7}\]
+The relative error will be
+\[\frac{V'_G-V_G}{V_G}=-\frac{1}{21}\approx -4.76\%\]
 \itm Measured $V_D$ and $V_{DD}-I_DR_D$ have 0.05\% inconsistency.
 \itm Measured $V_S$ and $I_SR_S$ have 1.37\% inconsistency.
 \eit
@@ -130,5 +140,14 @@ Bandwidth (Hz) & 253 k & 600 k \\\hline
 Logarithmic bandwidth ($\log_{10}$Hz) & 1.58 & 3.45 \\\hline
 Gain-bandwidth product (Hz) & 4.15 M & 360 k \\\hline
 \end{longtable}
-The small-signal measurements show that the source capacitance $C_S$, which works as an AC ground in small-signal model, has a dominant effect on the amplifier frequency response.  With $C_S$, the circuit behaves as a high-gain, band-limited amplifier with a larger $f_L$ and smaller bandwidth, which is suitable when the interested frequency is higher and of a narrower range. Without $C_S$, the gain is much lower and nearly flat over a wider frequency range, which is suitable when the interested frequency is lower or of a wider range, but with the trade-off of a lower gain and gain-bandwidth product.
+The small-signal measurements show that the source bypass capacitor, which acts as an AC ground, has a dominant effect on the amplifier frequency response. With $C_S$, the circuit behaves as a high-gain, band-limited amplifier with a larger $f_L$ and smaller bandwidth, which is suitable when the interested frequency is higher and of a narrower range. Without $C_S$, the gain is much lower and nearly flat over a wider frequency range, which is suitable when the interested frequency is lower or of a wider range, but with the trade-off of a lower gain and gain-bandwidth product. Both configurations have output signal with a phase shift of approximately $180^{\circ}$.
+\sct{Reflections}
+\ssc{B14901078 林孜謙}
+PLACEHOLDER
+\ssc{B14901153 沈威宇}
+Through this experiment, I gained a better understanding of the operation and characteristics of a common-source (CS) amplifier.
+
+In DC analysis, I learned how to bias a MOSFET by fixing gate voltage with two large resistances and the effect of source degeneration resistance $R_S$, which provides negative feedback to stabilize the bias current $I_D$: As $I_D$ increases, $V_{GS}$ will have to decrease because $V_G$ is constant, which in turn results in a decrease in $I_D$. I also observed that for an actual MOSFET, unlike the ideal model, drain and source are not actually symmetric, and, when measuring voltage across a larger resistance, the voltmeter resistance may cause a larger error.
+
+By measuring the input and output waveforms under different frequencies, I observed the phase inversion and the effect of source bypass capacitor on gain and bandwidth, which qualitatively agree with the theoretical results. The source bypass capacitor acts as an AC ground and increases the AC voltage gain by providing a low-impedance path for the AC signal. I also get a better comprehension on the concept of bandwidth and gain-bandwidth product and how they matter for different desired signal frequency range.
 \end{document}
