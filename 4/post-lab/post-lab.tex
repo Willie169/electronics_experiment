@@ -14,8 +14,8 @@ With units V and A,
 \[V_G=V_{DD}\frac{R_{G2}}{R_{G1}+R_{G2}}=7.5\]
 \[I_G=0\]
 \[I_D=I_S=\frac{1}{2}k_n\qty(V_G-V_S-V_t)^2=\frac{1}{2}k_n\qty(7.5-V_S-V_t)^2\]
-\[V_D=V_{DD}-I_DR_D=15-I_D*10^4\]
-\[V_S=I_SR_S=I_D*10^4\]
+\[V_D=V_{DD}-I_DR_D=15-I_D\cdot10^4\]
+\[V_S=I_SR_S=I_D\cdot10^4\]
 \ssc{Experimental results}
 \begin{longtable}[c]{|c|c|c|c|c|c|}
 \hline
@@ -130,5 +130,5 @@ Bandwidth (Hz) & 253 k & 600 k \\\hline
 Logarithmic bandwidth ($\log_{10}$Hz) & 1.58 & 3.45 \\\hline
 Gain-bandwidth product (Hz) & 4.15 M & 360 k \\\hline
 \end{longtable}
-The small-signal measurements show that the source capacitance $C_S$, which works as an AC ground in small-signal model, has a dominant effect on the amplifier frequency response.  With $C_S$, the circuit behaves as a high-gain, band-limited amplifier with a larger $f_L$ and lower bandwidth, which is suitable when the interested frequency range is higher and narrower. Without $C_S$, the gain is much lower and nearly flat over a wider frequency range, which is suitable when lower and wider frequency range is interested with the trade-off of lower gain.
+The small-signal measurements show that the source capacitance $C_S$, which works as an AC ground in small-signal model, has a dominant effect on the amplifier frequency response.  With $C_S$, the circuit behaves as a high-gain, band-limited amplifier with a larger $f_L$ and smaller bandwidth, which is suitable when the interested frequency is higher and of a narrower range. Without $C_S$, the gain is much lower and nearly flat over a wider frequency range, which is suitable when the interested frequency is lower or of a wider range, but with the trade-off of a lower gain and gain-bandwidth product.
 \end{document}
