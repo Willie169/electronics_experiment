@@ -5,16 +5,16 @@
 \temdoc
 \sct*{電子學實驗(一)\\Analysis of a Common-Source Amplifier 結報}
 \ssc*{B14901078 林孜謙、B14901153 沈威宇}
-\ssc{Circuit}
+\sct{Circuit}
 With source capacitance:
 \cticg[width=0.8\textwidth]{kicad/bs170_cs.png}
 Without source capacitance:
 \cticg[width=0.8\textwidth]{kicad/bs170_nocs.png}
 $V_{DD}=+15$ V, $R_{G1}=R_{G2}=1$ M\textOmega, $R_D=R_S=R_L=10$ k\textOmega, $R_{\tx{sig}}=100$ \textOmega, $C_{C2}=C_s=0.1$ \textmu F (104), and $C_{C1}=0.01$ \textmu F (103), $v_{sig}=0.2\sin(2\pi ft)$, $I_G,I_D$ oriented inward FET, $I_S$ oriented outward FET.
-\ssc{DC analysis}
-\sssc{DC equivalent circuit}
+\sct{DC analysis}
+\ssc{DC equivalent circuit}
 \cticg[width=0.6\textwidth]{kicad/bs170_dc.png}
-\sssc{Experimental result and data analysis}
+\ssc{Experimental result and data analysis}
 Measured bias point:
 \begin{longtable}[c]{|c|c|c|c|c|c|}
 \hline
@@ -32,16 +32,16 @@ Theoretically, with units V and A,
 \itm Measured $V_D$ and $V_{DD}-I_DR_D$ have 0.05\% inconsistency.
 \itm Measured $V_S$ and $I_SR_S$ have 1.37\% inconsistency.
 \eit
-\ssc{Small-signal analysis}
+\sct{Small-signal analysis}
 Since input resistance
 \[R_{in}=R_{G1}\parallel R_{G2}=0.5\tx{ M \textOmega}\gg R_{sig}=100\tx{ \textOmega}\]
 We will take the approximation
 \[R_{in}=\infty\]
-\sssc{Small-signal equivalent circuit with source capacitance}
+\ssc{Small-signal equivalent circuit with source capacitance}
 \cticg[width=0.8\textwidth]{kicad/bs170_cs_ac.png}
-\sssc{Small-signal equivalent circuit without source capacitance}
+\ssc{Small-signal equivalent circuit without source capacitance}
 \cticg[width=0.8\textwidth]{kicad/bs170_nocs_ac.png}
-\sssc{Experimental result and data analysis}
+\ssc{Experimental result and data analysis}
 \begin{longtable}[c]{|C{0.16\tw}|C{0.16\tw}|C{0.16\tw}|C{0.16\tw}|C{0.16\tw}|}
 \hline
 Frequency (Hz) & $\abs{\frac{v_o}{v_{sig}}}$ with $C_S$ & $\abs{\frac{v_o}{v_{sig}}}$ without $C_S$ & $\abs{\frac{v_o}{v_{sig}}}$ with $C_S$ (dB) & $\abs{\frac{v_o}{v_{sig}}}$ without $C_S$ (dB) \\\hline\endhead
@@ -121,7 +121,7 @@ Frequency (Hz) & $\abs{\frac{v_o}{v_{sig}}}$ with $C_S$ & $\abs{\frac{v_o}{v_{si
 900 k & 4.8 & 400 m & 13.6 & -7.96 \\\hline
 1 M & 4.2 & 200 m & 12.5 & -14 \\\hline
 \end{longtable}
-\sssc{Bode plot}
+\ssc{Bode plot}
 \cticg[width=\textwidth]{bode_plot.png}
 \begin{longtable}[c]{|c|c|c|}
 \hline
