@@ -178,28 +178,40 @@ def main(input_file, vsig, output_file, plot_file):
     ax.semilogx(freq, gain_cs_db, "o-", label="With $C_s$")
     ax.semilogx(freq, gain_no_cs_db, "s-", label="Without $C_s$")
 
-    def annotate_cutoffs(data, label):
+    def annotate_cutoffs(data, label, color):
         peak_db, peak, cutoff, f_L, f_H, bw, gbw = data
         cutoff_db = peak_db - 3
-        ax.axhline(cutoff_db, linestyle="--", alpha=0.5)
+        ax.axhline(
+            peak_db,
+            color=color,
+            linestyle="--",
+            alpha=0.5,
+            label=f"{label}: peak = {to_si_string(peak_db)} dB",
+        )
+        ax.axhline(
+            cutoff_db,
+            color=color,
+            linestyle="--",
+            alpha=0.5,
+            label=f"{label}: -3 dB = {to_si_string(cutoff_db)} dB",
+        )
         for name, f in [("$f_L$", f_L), ("$f_H$", f_H)]:
             if f is not None:
-                ax.axvline(f, linestyle=":", alpha=0.7)
-                ax.annotate(
-                    f"{label} {name} = {f:.3g} Hz",
-                    xy=(f, cutoff_db),
-                    xytext=(8, 10 if name == "$f_L$" else -20),
-                    textcoords="offset points",
-                    fontsize=8,
+                ax.axvline(
+                    f,
+                    color=color,
+                    linestyle=":",
+                    alpha=0.7,
+                    label=f"{label}: {name} = {to_si_string(f)} Hz",
                 )
 
-    annotate_cutoffs(cs, "With $C_s$")
-    annotate_cutoffs(no_cs, "Without $C_s$")
+    annotate_cutoffs(cs, "With $C_s$", color="C0")
+    annotate_cutoffs(no_cs, "Without $C_s$", color="C1")
     ax.set_xlabel("Frequency (Hz)")
     ax.set_ylabel("Voltage Gain (dB)")
     ax.set_title("Bode Magnitude Plot")
     ax.grid(True, which="both", linestyle="--", alpha=0.5)
-    ax.legend()
+    ax.legend(fontsize=8, loc="best")
     fig.tight_layout()
     fig.savefig(plot_file, dpi=300)
 

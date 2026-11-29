@@ -1,0 +1,18 @@
+
+With Cs
+---------------------------------------------
+Peak gain:   16.4
+Cutoff gain: 5.19
+f_L:         6.84 k Hz
+f_H:         260 k Hz
+BW:          253 k Hz
+GBW:         4.15 M Hz
+
+Without Cs
+---------------------------------------------
+Peak gain:   600 m
+Cutoff gain: 190 m
+f_L:         212 Hz
+f_H:         600 k Hz
+BW:          600 k Hz
+GBW:         360 k Hz
