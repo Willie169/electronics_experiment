@@ -119,9 +119,11 @@ def analyze_configuration(freq, gain, label):
     cutoff_gain = 10 ** (cutoff_gain_db / 20)
     if f_L is not None and f_H is not None:
         bandwidth = f_H - f_L
+        bandwidth_log = math.log10(f_H) - math.log10(f_L)
         gbw = peak_gain * bandwidth
     else:
         bandwidth = None
+        bandwidth_log = None
         gbw = None
     return {
         "Peak gain": peak_gain,
@@ -131,6 +133,7 @@ def analyze_configuration(freq, gain, label):
         "f_L (Hz)": f_L,
         "f_H (Hz)": f_H,
         "Bandwidth (Hz)": bandwidth,
+        "Logarithmic bandwidth (log_{10}Hz)": bandwidth_log,
         "Gain-bandwidth product (Hz)": gbw,
     }
 

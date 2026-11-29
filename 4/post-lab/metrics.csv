@@ -6,4 +6,5 @@ Cutoff gain (dB),21.3,-7.44
 f_L (Hz),6.84 k,212
 f_H (Hz),260 k,600 k
 Bandwidth (Hz),253 k,600 k
+Logarithmic bandwidth (log_{10}Hz),1.58,3.45
 Gain-bandwidth product (Hz),4.15 M,360 k

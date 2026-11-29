@@ -5,49 +5,36 @@
 \temdoc
 \sct*{電子學實驗(一)\\Analysis of a Common-Source Amplifier 結報}
 \ssc*{B14901078 林孜謙、B14901153 沈威宇}
-\sct{Circuit}
-\ssc{With source capacitance}
-\cticg[width=0.7\textwidth]{kicad/bs170_cs.png}
-\ssc{Without source capacitance}
-\cticg[width=0.7\textwidth]{kicad/bs170_nocs.png}
-$V_{DD}=+15$ V, $R_{G1}=R_{G2}=1$ M\textOmega, $R_D=R_S=R_L=10$ k\textOmega, $R_{\tx{sig}}=100$ \textOmega, $C_{C2}=C_s=0.1$ \textmu F (104), and $C_{C1}=0.01$ \textmu F (103), $v_{sig}=0.2\sin(2\pi ft)$, $I_G,I_D$ oriented inward FET, $I_S$ oriented outward FET.
 \sct{DC analysis}
 \ssc{DC equivalent circuit}
 \cticg[width=0.4\textwidth]{kicad/bs170_dc.png}
-\ssc{Experimental result and data analysis}
-Measured bias point:
-\begin{longtable}[c]{|c|c|c|c|c|c|}
-\hline
-$V_G$ (V) & $V_D$ (V) & $V_S$ (V) & $I_G$ (mA) & $I_D$ (mA) & $I_S$ (mA) \\\hline
-7.101 & 9.605 & 5.316 & 0 & 0.539 & 0.539 \\\hline
-\end{longtable}
-Theoretically, with units V and A,
+$V_{DD}=+15$ V, $R_{G1}=R_{G2}=1$ M\textOmega, $R_D=R_S=10$ k\textOmega, $I_G,I_D$ oriented inward FET, $I_S$ oriented outward FET.
+\ssc{Theoretical results}
+With units V and A,
 \[V_G=V_{DD}\frac{R_{G2}}{R_{G1}+R_{G2}}=7.5\]
 \[I_G=0\]
 \[I_D=I_S=\frac{1}{2}k_n\qty(V_G-V_S-V_t)^2=\frac{1}{2}k_n\qty(7.5-V_S-V_t)^2\]
 \[V_D=V_{DD}-I_DR_D=15-I_D*10^4\]
 \[V_S=I_SR_S=I_D*10^4\]
+\ssc{Experimental results}
+\begin{longtable}[c]{|c|c|c|c|c|c|}
+\hline
+$V_G$ (V) & $V_D$ (V) & $V_S$ (V) & $I_G$ (mA) & $I_D$ (mA) & $I_S$ (mA) \\\hline
+7.101 & 9.605 & 5.316 & 0 & 0.539 & 0.539 \\\hline
+\end{longtable}
+\ssc{Data analysis}
 \bit
 \itm Measured $V_G$ has relative error of 5.32\%.
 \itm Measured $V_D$ and $V_{DD}-I_DR_D$ have 0.05\% inconsistency.
 \itm Measured $V_S$ and $I_SR_S$ have 1.37\% inconsistency.
 \eit
 \sct{Small-signal analysis}
-Since input resistance
-\[R_{in}=R_{G1}\parallel R_{G2}=0.5\tx{ M \textOmega}\gg R_{sig}=100\tx{ \textOmega}\]
-We will take the approximation
-\[R_{in}=\infty\]
-\ssc{Small-signal equivalent circuit}
-\sssc{With source capacitance}
-\cticg[width=0.7\textwidth]{kicad/bs170_cs_ac.png}
-\sssc{Without source capacitance}
-\cticg[width=0.7\textwidth]{kicad/bs170_nocs_ac.png}
 \ssc{Input and output waveforms in Y-t mode}
 \sssc{With source capacitance}
 \cticg[width=0.7\textwidth]{photos/cs.jpg}
 \sssc{Without source capacitance}
 \cticg[width=0.7\textwidth]{photos/nocs.jpg}
-\ssc{Experimental result and data analysis}
+\ssc{Experimental results and data analysis}
 \begin{longtable}[c]{|C{0.16\tw}|C{0.16\tw}|C{0.16\tw}|C{0.16\tw}|C{0.16\tw}|}
 \hline
 Frequency (Hz) & $\abs{\frac{v_o}{v_{sig}}}$ with $C_S$ & $\abs{\frac{v_o}{v_{sig}}}$ without $C_S$ & $\abs{\frac{v_o}{v_{sig}}}$ with $C_S$ (dB) & $\abs{\frac{v_o}{v_{sig}}}$ without $C_S$ (dB) \\\hline\endhead
@@ -129,6 +116,7 @@ Frequency (Hz) & $\abs{\frac{v_o}{v_{sig}}}$ with $C_S$ & $\abs{\frac{v_o}{v_{si
 \end{longtable}
 \ssc{Bode plot}
 \cticg[width=\textwidth]{bode_plot.png}
+\ssc{Conclusion}
 \begin{longtable}[c]{|c|c|c|}
 \hline
  & With $C_S$ & Without $C_S$ \\\hline\endhead
@@ -139,6 +127,8 @@ Cutoff gain (dB) & 21.3 & -7.44 \\\hline
 $f_L$ (Hz) & 6.84 k & 212 \\\hline
 $f_H$ (Hz) & 260 k & 600 k \\\hline
 Bandwidth (Hz) & 253 k & 600 k \\\hline
+Logarithmic bandwidth ($\log_{10}$Hz) & 1.58 & 3.45 \\\hline
 Gain-bandwidth product (Hz) & 4.15 M & 360 k \\\hline
 \end{longtable}
+The small-signal measurements show that the source capacitance $C_S$, which works as an AC ground in small-signal model, has a dominant effect on the amplifier frequency response.  With $C_S$, the circuit behaves as a high-gain, band-limited amplifier with a larger $f_L$ and lower bandwidth, which is suitable when the interested frequency range is higher and narrower. Without $C_S$, the gain is much lower and nearly flat over a wider frequency range, which is suitable when lower and wider frequency range is interested with the trade-off of lower gain.
 \end{document}
