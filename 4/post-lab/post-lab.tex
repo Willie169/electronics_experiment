@@ -6,11 +6,11 @@
 \sct*{電子學實驗(一)\\Analysis of a Common-Source Amplifier 結報}
 \ssc*{B14901078 林孜謙、B14901153 沈威宇}
 \ssc{Circuit}
-$V_{DD}=+15$ V, $R_{G1}=R_{G2}=1$ M\textOmega, $R_D=R_S=R_L=10$ k\textOmega, $R_{\tx{sig}}=100$ \textOmega, $C_{C2}=C_s=0.1$ \textmu F (104), and $C_{C1}=0.01$ \textmu F (103), $v_{sig}=0.2\sin(2\pi ft)$, $I_G,I_D$ oriented inward FET, $I_S$ oriented outward FET.
-\sssc{With source capacitance}
+With source capacitance:
 \cticg[width=0.6\textwidth]{kicad/bs170_cs.png}
-\sssc{Without source capacitance}
+Without source capacitance:
 \cticg[width=0.6\textwidth]{kicad/bs170_nocs.png}
+$V_{DD}=+15$ V, $R_{G1}=R_{G2}=1$ M\textOmega, $R_D=R_S=R_L=10$ k\textOmega, $R_{\tx{sig}}=100$ \textOmega, $C_{C2}=C_s=0.1$ \textmu F (104), and $C_{C1}=0.01$ \textmu F (103), $v_{sig}=0.2\sin(2\pi ft)$, $I_G,I_D$ oriented inward FET, $I_S$ oriented outward FET.
 \ssc{DC analysis}
 \sssc{DC equivalent circuit}
 \cticg[width=0.4\textwidth]{kicad/bs170_dc.png}
@@ -41,4 +41,84 @@ We will take the approximation
 \cticg[width=0.6\textwidth]{kicad/bs170_cs_ac.png}
 \sssc{Small-signal equivalent circuit without source capacitance}
 \cticg[width=0.6\textwidth]{kicad/bs170_nocs_ac.png}
+\sssc{Experimental result and data analysis}
+\begin{longtable}[c]{|c|c|c|}
+\hline
+Frequency (Hz) & $\abs{\frac{v_o}{v_{sig}}}$ with Cs & $\abs{\frac{v_o}{v_{sig}}}$ without Cs & $\abs{\frac{v_o}{v_{sig}}}$ with Cs (dB) & $\abs{\frac{v_o}{v_{sig}}}$ without Cs (dB) \\\hline\endhead
+50 & 400 m & 200 m & -7.96 & -14 \\\hline
+100 & 400 m & 400 m & -7.96 & -7.96 \\\hline
+200 & 600 m & 400 m & -4.44 & -7.96 \\\hline
+300 & 1 & 600 m & 0 & -4.44 \\\hline
+500 & 1.4 & 600 m & 2.92 & -4.44 \\\hline
+600 & 1.6 & 600 m & 4.08 & -4.44 \\\hline
+700 & 1.8 & 600 m & 5.11 & -4.44 \\\hline
+800 & 1.8 & 600 m & 5.11 & -4.44 \\\hline
+1 k & 2.2 & 600 m & 6.85 & -4.44 \\\hline
+2 k & 4.4 & 600 m & 12.9 & -4.44 \\\hline
+3 k & 6.4 & 600 m & 16.1 & -4.44 \\\hline
+4 k & 7.8 & 600 m & 17.8 & -4.44 \\\hline
+5 k & 9.4 & 600 m & 19.5 & -4.44 \\\hline
+6 k & 10.6 & 600 m & 20.5 & -4.44 \\\hline
+7 k & 11.8 & 600 m & 21.4 & -4.44 \\\hline
+8 k & 12.6 & 600 m & 22 & -4.44 \\\hline
+9 k & 13.2 & 600 m & 22.4 & -4.44 \\\hline
+10 k & 14 & 600 m & 22.9 & -4.44 \\\hline
+11 k & 14.4 & 600 m & 23.2 & -4.44 \\\hline
+12 k & 14.8 & 600 m & 23.4 & -4.44 \\\hline
+13 k & 15.1 & 600 m & 23.6 & -4.44 \\\hline
+14 k & 15.4 & 600 m & 23.8 & -4.44 \\\hline
+15 k & 15.5 & 600 m & 23.8 & -4.44 \\\hline
+16 k & 15.8 & 600 m & 24 & -4.44 \\\hline
+17 k & 15.8 & 600 m & 24 & -4.44 \\\hline
+18 k & 16 & 600 m & 24.1 & -4.44 \\\hline
+20 k & 16 & 600 m & 24.1 & -4.44 \\\hline
+21 k & 16 & 600 m & 24.1 & -4.44 \\\hline
+22 k & 16.2 & 600 m & 24.2 & -4.44 \\\hline
+23 k & 16.2 & 600 m & 24.2 & -4.44 \\\hline
+24 k & 16.2 & 600 m & 24.2 & -4.44 \\\hline
+25 k & 16.4 & 600 m & 24.3 & -4.44 \\\hline
+26 k & 16.4 & 600 m & 24.3 & -4.44 \\\hline
+27 k & 16.4 & 600 m & 24.3 & -4.44 \\\hline
+28 k & 16.4 & 600 m & 24.3 & -4.44 \\\hline
+29 k & 16.4 & 600 m & 24.3 & -4.44 \\\hline
+30 k & 16.4 & 600 m & 24.3 & -4.44 \\\hline
+40 k & 16.4 & 600 m & 24.3 & -4.44 \\\hline
+50 k & 16.4 & 600 m & 24.3 & -4.44 \\\hline
+60 k & 16.4 & 600 m & 24.3 & -4.44 \\\hline
+70 k & 16.4 & 600 m & 24.3 & -4.44 \\\hline
+80 k & 16.2 & 600 m & 24.2 & -4.44 \\\hline
+90 k & 16.1 & 600 m & 24.1 & -4.44 \\\hline
+100 k & 15.8 & 600 m & 24 & -4.44 \\\hline
+110 k & 15.6 & 600 m & 23.9 & -4.44 \\\hline
+120 k & 15.4 & 600 m & 23.8 & -4.44 \\\hline
+130 k & 15.2 & 600 m & 23.6 & -4.44 \\\hline
+140 k & 14.8 & 600 m & 23.4 & -4.44 \\\hline
+150 k & 14.4 & 600 m & 23.2 & -4.44 \\\hline
+160 k & 14.2 & 600 m & 23 & -4.44 \\\hline
+170 k & 13.8 & 600 m & 22.8 & -4.44 \\\hline
+180 k & 13.6 & 600 m & 22.7 & -4.44 \\\hline
+190 k & 13.4 & 600 m & 22.5 & -4.44 \\\hline
+200 k & 13 & 600 m & 22.3 & -4.44 \\\hline
+210 k & 12.8 & 600 m & 22.1 & -4.44 \\\hline
+220 k & 12.5 & 600 m & 21.9 & -4.44 \\\hline
+230 k & 12.3 & 600 m & 21.8 & -4.44 \\\hline
+240 k & 12.2 & 600 m & 21.7 & -4.44 \\\hline
+250 k & 11.8 & 600 m & 21.4 & -4.44 \\\hline
+260 k & 11.6 & 600 m & 21.3 & -4.44 \\\hline
+270 k & 11.4 & 600 m & 21.1 & -4.44 \\\hline
+280 k & 11.2 & 600 m & 21 & -4.44 \\\hline
+290 k & 11 & 600 m & 20.8 & -4.44 \\\hline
+300 k & 10.6 & 600 m & 20.5 & -4.44 \\\hline
+320 k & 10.4 & 600 m & 20.3 & -4.44 \\\hline
+340 k & 10 & 600 m & 20 & -4.44 \\\hline
+360 k & 9.6 & 600 m & 19.6 & -4.44 \\\hline
+380 k & 9.4 & 600 m & 19.5 & -4.44 \\\hline
+400 k & 9 & 600 m & 19.1 & -4.44 \\\hline
+500 k & 7.6 & 600 m & 17.6 & -4.44 \\\hline
+600 k & 6.6 & 400 m & 16.4 & -7.96 \\\hline
+700 k & 6 & 400 m & 15.6 & -7.96 \\\hline
+800 k & 5.2 & 400 m & 14.3 & -7.96 \\\hline
+900 k & 4.8 & 400 m & 13.6 & -7.96 \\\hline
+1 M & 4.2 & 200 m & 12.5 & -14 \\\hline
+\end{longtable}
 \end{document}

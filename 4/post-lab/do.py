@@ -1,28 +1,80 @@
 import re
+import math
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 
-PREFIXES = {
-    "M": 1e6,
-    "k": 1e3,
-    "m": 1e-3,
+# SI prefixes with their exponents
+_SI_PREFIXES = {
+    24: "Y",  # yotta
+    21: "Z",  # zetta
+    18: "E",  # exa
+    15: "P",  # peta
+    12: "T",  # tera
+    9: "G",  # giga
+    6: "M",  # mega
+    3: "k",  # kilo
+    0: "",  # (none)
+    -3: "m",  # milli
+    -6: "μ",  # micro (U+03BC)
+    -9: "n",  # nano
+    -12: "p",  # pico
+    -15: "f",  # femto
+    -18: "a",  # atto
+    -21: "z",  # zepto
+    -24: "y",  # yocto
 }
 
+_PREFIX_TO_EXP = {v: k for k, v in _SI_PREFIXES.items()}
+_PREFIX_TO_EXP["µ"] = -6  # U+00B5
 
-def parse_prefix(value):
-    if pd.isna(value):
-        return np.nan
-    if isinstance(value, (int, float, np.number)):
-        return float(value)
-    value = str(value).strip()
-    match = re.fullmatch(
-        r"([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)\s*([Mkm]?)", value
-    )
-    if not match:
-        raise ValueError(f"Invalid SI value: {value!r}")
-    number, prefix = match.groups()
-    return float(number) * PREFIXES.get(prefix, 1.0)
+
+def to_si_string(value, sig_digits=3):
+    """
+    Convert a number to a string with an SI prefix given the number significant digits.
+    """
+    if sig_digits < 1:
+        raise ValueError("sig_digits must be >= 1")
+    v = float(value)
+    if v == 0 or math.isnan(v) or math.isinf(v):
+        return f"{v:.{sig_digits}g}"
+    exp10 = math.floor(math.log10(abs(v)))
+    si_exp = (exp10 // 3) * 3
+    si_exp = max(min(si_exp, max(_SI_PREFIXES)), min(_SI_PREFIXES))
+    prefix = _SI_PREFIXES[si_exp]
+    scaled = v / (10.0**si_exp)
+    formatted = f"{scaled:.{sig_digits}g}"
+    return f"{formatted} {prefix}".strip()
+
+
+_SI_PARSE_RE = re.compile(
+    r"^\s*"
+    r"(?P<num>[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?)"
+    r"\s*"
+    r"(?P<prefix>[a-zA-Zμµ]?)"  # μ (U+03BC), µ (U+00B5)
+    r"\s*$"
+)
+
+
+def parse_si_string(text):
+    """
+    Parse a SI-prefixed string to a float.
+    """
+    if isinstance(text, (int, float, np.number)):
+        return float(text)
+    if not isinstance(text, str):
+        raise TypeError("Input must be a string")
+    m = _SI_PARSE_RE.match(text)
+    if not m:
+        raise ValueError(f"Cannot parse SI string: {text!r}")
+    num_str = m.group("num")
+    prefix = m.group("prefix")
+    value = float(num_str)
+    if prefix:
+        if prefix not in _PREFIX_TO_EXP:
+            raise ValueError(f"Unknown SI prefix: {prefix!r}")
+        value *= 10.0 ** _PREFIX_TO_EXP[prefix]
+    return value
 
 
 def find_cutoff_frequencies(freq, gain_db):
@@ -65,21 +117,21 @@ def analyze_configuration(freq, gain, label):
     cutoff_gain = peak_gain / np.sqrt(10)
     print(f"\n{label}")
     print("-" * 45)
-    print(f"Peak gain:   {peak_gain:.4g}")
-    print(f"Cutoff gain: {cutoff_gain:.4g}")
+    print(f"Peak gain:   {to_si_string(peak_gain)}")
+    print(f"Cutoff gain: {to_si_string(cutoff_gain)}")
     if f_L is not None:
-        print(f"f_L:         {f_L:.4g} Hz")
+        print(f"f_L:         {to_si_string(f_L)} Hz")
     else:
         print("f_L:         Not found")
     if f_H is not None:
-        print(f"f_H:         {f_H:.4g} Hz")
+        print(f"f_H:         {to_si_string(f_H)} Hz")
     else:
         print("f_H:         Not found")
     if f_L is not None and f_H is not None:
         bandwidth = f_H - f_L
         gbw = peak_gain * bandwidth
-        print(f"BW:          {bandwidth:.4g} Hz")
-        print(f"GBW:         {gbw:.4g} Hz")
+        print(f"BW:          {to_si_string(bandwidth)} Hz")
+        print(f"GBW:         {to_si_string(gbw)} Hz")
     else:
         bandwidth = None
         gbw = None
@@ -97,7 +149,7 @@ def main(input_file, vsig, output_file, plot_file):
     if vsig <= 0:
         raise ValueError("vsig must be positive.")
     for col in required_columns:
-        df[col] = df[col].apply(parse_prefix)
+        df[col] = df[col].apply(parse_si_string)
     if df[required_columns].isna().any().any():
         raise ValueError("Input CSV contains missing or invalid data.")
     df = df.sort_values("f").reset_index(drop=True)
@@ -113,11 +165,13 @@ def main(input_file, vsig, output_file, plot_file):
             "f": freq,
             "v_o/v_sig with Cs": gain_cs,
             "v_o/v_sig without Cs": gain_no_cs,
-            "v_o/v_sig with Cs in dB": gain_cs_db,
-            "v_o/v_sig without Cs in dB": gain_no_cs_db,
+            "v_o/v_sig with Cs (dB)": gain_cs_db,
+            "v_o/v_sig without Cs (dB)": gain_no_cs_db,
         }
     )
-    result.to_csv(output_file, index=False)
+    num_cols = result.select_dtypes(include="number").columns
+    result[num_cols] = result[num_cols].map(lambda x: to_si_string(x))
+    result.to_csv(output_file, index=False, float_format=to_si_string)
     cs = analyze_configuration(freq, gain_cs, "With Cs")
     no_cs = analyze_configuration(freq, gain_no_cs, "Without Cs")
     fig, ax = plt.subplots(figsize=(10, 6))
@@ -131,7 +185,6 @@ def main(input_file, vsig, output_file, plot_file):
         for name, f in [("$f_L$", f_L), ("$f_H$", f_H)]:
             if f is not None:
                 ax.axvline(f, linestyle=":", alpha=0.7)
-
                 ax.annotate(
                     f"{label} {name} = {f:.3g} Hz",
                     xy=(f, cutoff_db),
