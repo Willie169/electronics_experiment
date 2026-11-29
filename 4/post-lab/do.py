@@ -219,7 +219,7 @@ def main(input_file, vsig, output_file, plot_file):
     annotate_cutoffs(cs, "With $C_s$", color="C0")
     annotate_cutoffs(no_cs, "Without $C_s$", color="C1")
     ax.set_xlabel("Frequency (Hz)")
-    ax.set_ylabel("Voltage Gain (dB)")
+    ax.set_ylabel("$\\left|\\frac{v_o}{v_{sig}}\\right|$ (dB)")
     ax.set_title("Bode Magnitude Plot")
     ax.grid(True, which="both", linestyle="--", alpha=0.5)
     ax.legend(fontsize=10, loc=2)
