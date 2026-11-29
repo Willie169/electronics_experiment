@@ -187,7 +187,7 @@ def main(input_file, vsig, output_file, plot_file):
         "metrics.csv",
         {"With Cs": cs, "Without Cs": no_cs},
     )
-    fig, ax = plt.subplots(figsize=(10, 6))
+    fig, ax = plt.subplots(figsize=(15, 8))
     ax.semilogx(freq, gain_cs_db, "o-", label="With $C_s$")
     ax.semilogx(freq, gain_no_cs_db, "s-", label="Without $C_s$")
 
@@ -218,11 +218,11 @@ def main(input_file, vsig, output_file, plot_file):
 
     annotate_cutoffs(cs, "With $C_s$", color="C0")
     annotate_cutoffs(no_cs, "Without $C_s$", color="C1")
-    ax.set_xlabel("Frequency (Hz)")
-    ax.set_ylabel("$\\left|\\frac{v_o}{v_{sig}}\\right|$ (dB)")
-    ax.set_title("Bode Magnitude Plot")
+    ax.set_xlabel("Frequency (Hz)", fontsize=26)
+    ax.set_ylabel("$\\left|\\frac{v_o}{v_{sig}}\\right|$ (dB)", fontsize=26)
+    ax.set_title("Bode Magnitude Plot", fontsize=32)
     ax.grid(True, which="both", linestyle="--", alpha=0.5)
-    ax.legend(fontsize=10, loc=2)
+    ax.legend(fontsize=15, loc=2)
     fig.tight_layout()
     fig.savefig(plot_file, dpi=300)
 
