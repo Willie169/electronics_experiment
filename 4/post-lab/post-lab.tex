@@ -44,7 +44,7 @@ We will take the approximation
 \sssc{Experimental result and data analysis}
 \begin{longtable}[c]{|c|c|c|}
 \hline
-Frequency (Hz) & $\abs{\frac{v_o}{v_{sig}}}$ with Cs & $\abs{\frac{v_o}{v_{sig}}}$ without Cs & $\abs{\frac{v_o}{v_{sig}}}$ with Cs (dB) & $\abs{\frac{v_o}{v_{sig}}}$ without Cs (dB) \\\hline\endhead
+Frequency (Hz) & $\abs{\frac{v_o}{v_{sig}}}$ with $C_S$ & $\abs{\frac{v_o}{v_{sig}}}$ without $C_S$ & $\abs{\frac{v_o}{v_{sig}}}$ with $C_S$ (dB) & $\abs{\frac{v_o}{v_{sig}}}$ without $C_S$ (dB) \\\hline\endhead
 50 & 400 m & 200 m & -7.96 & -14 \\\hline
 100 & 400 m & 400 m & -7.96 & -7.96 \\\hline
 200 & 600 m & 400 m & -4.44 & -7.96 \\\hline
@@ -120,5 +120,19 @@ Frequency (Hz) & $\abs{\frac{v_o}{v_{sig}}}$ with Cs & $\abs{\frac{v_o}{v_{sig}}
 800 k & 5.2 & 400 m & 14.3 & -7.96 \\\hline
 900 k & 4.8 & 400 m & 13.6 & -7.96 \\\hline
 1 M & 4.2 & 200 m & 12.5 & -14 \\\hline
+\end{longtable}
+\sssc{Bode plot}
+\cticg[width=0.8\textwidth]{bode_plot.png}
+\begin{longtable}[c]{|c|c|c|}
+\hline
+ & With $C_S$ & Without $C_S$ \\\hline\endhead
+Peak gain & 16.4 & 600 m \\\hline
+Peak gain (dB) & 24.3 & -4.44 \\\hline
+Cutoff gain & 11.6 & 425 m \\\hline
+Cutoff gain (dB) & 21.3 & -7.44 \\\hline
+f_L (Hz) & 6.84 k & 212 \\\hline
+f_H (Hz) & 260 k & 600 k \\\hline
+Bandwidth (Hz) & 253 k & 600 k \\\hline
+Gain-bandwidth product (Hz) & 4.15 M & 360 k \\\hline
 \end{longtable}
 \end{document}

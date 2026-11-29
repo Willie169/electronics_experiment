@@ -128,43 +128,24 @@ def analyze_configuration(freq, gain, label):
         "Peak gain (dB)": peak_gain_db,
         "Cutoff gain": cutoff_gain,
         "Cutoff gain (dB)": cutoff_gain_db,
-        "f_L": f_L,
-        "f_H": f_H,
-        "Bandwidth": bandwidth,
-        "Gain-bandwidth product": gbw,
+        "f_L (Hz)": f_L,
+        "f_H (Hz)": f_H,
+        "Bandwidth (Hz)": bandwidth,
+        "Gain-bandwidth product (Hz)": gbw,
     }
-
-
-_METRIC_ROWS = [
-    ("Peak gain", "", True),
-    ("Peak gain (dB)", "", False),
-    ("Cutoff gain", "", True),
-    ("Cutoff gain (dB)", "", False),
-    ("f_L", "(Hz)", True),
-    ("f_H", "(Hz)", True),
-    ("Bandwidth", "(Hz)", True),
-    ("Gain-bandwidth product", "(Hz)", True),
-]
 
 
 def write_metrics_csv(filename, results, sig_digits=3):
     columns = list(results.keys())
-
-    def _fmt(value, use_si):
-        if value is None:
-            return "N/A"
-        if use_si:
-            return to_si_string(value)
-        return f"{value:g}"
-
+    rows = list(results.values())[0]
     with open(filename, "w", newline="") as f:
         writer = csv.writer(f)
         writer.writerow([""] + columns)
-        for display, unit, use_si in _METRIC_ROWS:
-            row = [f"{display} {unit}" if unit else display]
+        for display in rows:
+            row = [f"{display}"]
             for col in columns:
                 value = results[col].get(display)
-                row.append(_fmt(value, use_si))
+                row.append(to_si_string(value))
             writer.writerow(row)
 
 
@@ -225,7 +206,7 @@ def main(input_file, vsig, output_file, plot_file):
             alpha=0.5,
             label=f"{label} -3 dB = {to_si_string(data["Cutoff gain (dB)"])} dB",
         )
-        for name, f in [("$f_L$", data["f_L"]), ("$f_H$", data["f_H"])]:
+        for name, f in [("$f_L$", data["f_L (Hz)"]), ("$f_H$", data["f_H (Hz)"])]:
             if f is not None:
                 ax.axvline(
                     f,
