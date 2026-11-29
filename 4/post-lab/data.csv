@@ -1,9 +1,4 @@
-Bias point:
-V_G,V_D,V_S,I_G,I_D,I_S
-7.101,9.605,5.316,0,0.539,0.539
-Small signal:
-V_sig=200 mV amplitude sinusoidal
-f,V_opp with Cs,V_opp without Cs
+f,v_opp with Cs,v_opp without Cs
 50,160m,80m
 100,160m,160m
 200,240m,160m
